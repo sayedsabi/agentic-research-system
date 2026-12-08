@@ -1,0 +1,6 @@
+from src.research_agent.planner import ResearchPlanner, ResearchPlan, ResearchTask
+
+research_planner = ResearchPlanner()
+research_question = "Research the applications, limitations and future of small language models."
+research_plan= research_planner.generate_plan(research_question)
+print(research_plan)

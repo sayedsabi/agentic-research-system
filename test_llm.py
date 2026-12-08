@@ -1,16 +1,17 @@
-from langchain_ollama import ChatOllama
+import os
+from dotenv import load_dotenv
+from langchain_google_genai import ChatGoogleGenerativeAI
 
-llm = ChatOllama(
-    model="qwen3:4b",
+load_dotenv()
+
+llm = ChatGoogleGenerativeAI(
+    model=os.getenv("GEMINI_MODEL"),
     temperature=0,
-    num_predict=40,
-    reasoning=False
+    max_output_tokens=100
 )
 
 response = llm.invoke(
-    "/no_think Reply with only: Hello!"
+    "Reply with only: Hello!"
 )
 
-print("OUTPUT:", response.content)
-print("TOKENS:", response.response_metadata.get("eval_count"))
-print("STOP REASON:", response.response_metadata.get("done_reason"))
+print("Gemini response:", response.content)
